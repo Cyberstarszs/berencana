@@ -1,0 +1,10 @@
+const express = require('express')
+const router = express.Router()
+const auth = require('../middleware/authMiddleware')
+const { getProfile, updateProfile, uploadAvatar } = require('../controllers/profileController')
+const multer = require('multer')
+const upload = multer({ dest: 'uploads/' })
+router.get('/', auth, getProfile)
+router.put('/', auth, updateProfile)
+router.post('/avatar', auth, upload.single('avatar'), uploadAvatar)
+module.exports = router

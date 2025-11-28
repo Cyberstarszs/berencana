@@ -1,0 +1,10 @@
+const express = require('express')
+const router = express.Router()
+const auth = require('../middleware/authMiddleware')
+const { createBooking, listBookings, getBooking, updateBooking, deleteBooking } = require('../controllers/bookingController')
+router.post('/', auth, createBooking)
+router.get('/', auth, listBookings)
+router.get('/:id', auth, getBooking)
+router.put('/:id', auth, updateBooking)
+router.delete('/:id', auth, deleteBooking)
+module.exports = router

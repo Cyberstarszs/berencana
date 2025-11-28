@@ -1,0 +1,11 @@
+const express = require('express')
+const router = express.Router()
+const { listMenu, getMenuItem, createMenuItem, updateMenuItem, deleteMenuItem } = require('../controllers/menuController')
+const multer = require('multer')
+const upload = multer({ dest: 'uploads/' })
+router.get('/', listMenu)
+router.get('/:id', getMenuItem)
+router.post('/', upload.single('image'), createMenuItem)
+router.put('/:id', upload.single('image'), updateMenuItem)
+router.delete('/:id', deleteMenuItem)
+module.exports = router
